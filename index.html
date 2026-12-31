@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سامانه پایش سفارش‌های خرید</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><main class="page">
+<header><div><h1>سامانه پایش سفارش‌های خرید</h1><p>ثبت، پیگیری و گزارش‌گیری سفارش‌ها</p></div><button id="logoutBtn" class="hidden secondary">خروج</button></header>
+<section id="loginPanel" class="panel login"><h2>ورود به سامانه</h2>
+<label>ایمیل حساب کاربری</label><input id="email" type="email">
+<label>رمز عبور</label><input id="password" type="password"><button id="loginBtn">ورود</button><p id="loginMessage" class="message"></p>
+</section>
+<section id="appPanel" class="hidden"><div class="welcome"><b id="welcomeText"></b><span id="roleText"></span></div>
+<nav><button class="tab active" data-tab="dashboard">داشبورد</button><button class="tab" data-tab="orders">مدیریت سفارش‌ها</button><button class="tab" data-tab="reports">گزارش‌ها</button></nav>
+<section id="dashboardTab" class="tab-content"><div id="stats" class="stats"></div><div class="panel"><h2>سفارش‌های اضطراری</h2><div id="emergencyList" class="table-wrap"></div></div><div class="panel"><h2>تحویل و سند به تفکیک کارشناس</h2><div id="expertSummary" class="table-wrap"></div></div></section>
+<section id="ordersTab" class="tab-content hidden"><div class="panel"><h2>ثبت سفارش جدید</h2><form id="orderForm"><div class="form-grid">
+<div><label>شماره سفارش</label><input name="order_number" required></div><div><label>تاریخ ارجاع (شمسی)</label><input name="referral_date" placeholder="۱۴۰۵/۱۰/۱۰" required></div>
+<div><label>کارشناس</label><select name="expert_name" id="expertSelect" required></select></div><div><label>واحد متقاضی</label><select name="requesting_unit" id="unitSelect" required></select></div>
+<div><label>واحد مجری خرید</label><select name="executing_unit" id="executingUnitSelect" required></select></div><div><label>وضعیت</label><select name="status" id="statusSelect" required></select></div>
+<div><label>تأمین‌کننده</label><input name="supplier" id="supplierInput"></div><div><label>مبلغ سفارش (تومان)</label><input name="amount" id="amountInput" type="number" min="0" value="0"></div>
+<div><label>مبلغ پرداخت‌شده (تومان)</label><input name="paid_amount" type="number" min="0" value="0"></div><div><label>مانده</label><input id="remainingAmount" disabled value="0"></div>
+<div class="wide"><label>توضیحات</label><textarea name="notes"></textarea></div></div><button type="submit">ثبت سفارش</button><span id="formMessage" class="message"></span></form></div>
+<div class="panel"><h2>فهرست سفارش‌ها</h2><div class="filters"><input id="searchOrder" placeholder="جستجو در شماره، تأمین‌کننده یا کارشناس"><select id="filterStatus"><option value="">همه وضعیت‌ها</option></select></div><div id="ordersList" class="table-wrap"></div></div></section>
+<section id="reportsTab" class="tab-content hidden"><div class="panel"><h2>گزارش سفارش‌ها</h2><div class="filters"><input id="reportSearch" placeholder="شماره سفارش یا تأمین‌کننده"><select id="reportUnit"><option value="">همه واحدها</option></select><select id="reportStatus"><option value="">همه وضعیت‌ها</option></select><button id="exportCsv" class="secondary">دریافت CSV</button></div><div id="reportList" class="table-wrap"></div></div></section>
+</section><footer>سامانه داخلی پایش سفارش‌های خرید</footer></main>
+<script src="config.js"></script><script src="app.js"></script></body></html>
